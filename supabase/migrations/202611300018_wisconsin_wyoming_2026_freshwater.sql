@@ -65,6 +65,10 @@ from (values
 join public.regulation_sources s
   on s.state_code=r.state_code and s.regulation_year=2026
  and s.verification_status='verified'
+ and s.source_url = case r.state_code
+   when 'WI' then 'https://dnr.wisconsin.gov/topic/fishing/regulations'
+   when 'WY' then 'https://wgfd.wyo.gov/Regulations/Fish/Fishing-Regulation'
+ end
 where not exists (
   select 1 from public.regulation_rules existing
   where existing.state_code=r.state_code
