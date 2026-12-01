@@ -123,7 +123,7 @@ where state_code in ('NV','NH','NJ','NM','NY')
 group by state_code, verification_status
 order by state_code, verification_status;
 
-select state_code, verification_status, count(*) as 2026_sources
+select state_code, verification_status, count(*) as sources_2026
 from public.regulation_sources
 where state_code in ('NV','NH','NJ','NM','NY')
   and regulation_year = 2026
