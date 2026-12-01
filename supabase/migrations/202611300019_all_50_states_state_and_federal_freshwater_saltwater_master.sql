@@ -86,6 +86,8 @@ create index if not exists regulation_federal_rules_status_idx
   on public.regulation_federal_rules (verification_status);
 create index if not exists regulation_federal_sources_region_year_idx
   on public.regulation_federal_sources (region_code, regulation_year desc);
+create unique index if not exists regulation_federal_sources_natural_key
+  on public.regulation_federal_sources (region_code, source_url, regulation_year);
 
 alter table public.regulation_federal_regions enable row level security;
 alter table public.regulation_federal_sources enable row level security;
@@ -169,7 +171,12 @@ values
   ('CARIBBEAN','2026 U.S. Caribbean federal recreational fishing regulations','https://www.fisheries.noaa.gov/southeast/caribbean/recreational-fishing','2026',now(),'needs_review','Verify Puerto Rico and U.S. Virgin Islands rules, seasonal closures, spawning-area closures and fishery bulletins.'),
   ('WEST_COAST','2026 West Coast federal recreational fishing regulations','https://www.fisheries.noaa.gov/west-coast/recreational-fishing','2026',now(),'needs_review','Verify Pacific groundfish, salmon, highly migratory species and in-season changes by area and sector.'),
   ('PACIFIC_ISLANDS','2026 Pacific Islands federal recreational fishing regulations','https://www.fisheries.noaa.gov/pacific-islands/recreational-fishing','2026',now(),'needs_review','Verify Hawaii and U.S. Pacific Islands federal rules, bottomfish permits, protected species measures and area-specific requirements.')
-on conflict do nothing;
+on conflict (region_code,source_url,regulation_year) do update set
+  source_title=excluded.source_title,
+  checked_at=excluded.checked_at,
+  verification_status=excluded.verification_status,
+  notes=excluded.notes,
+  updated_at=now();
 
 -- Coverage tracker: 50 states x freshwater/saltwater plus 7 NOAA federal areas.
 create table if not exists public.regulation_program_coverage (
