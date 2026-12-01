@@ -287,6 +287,5 @@ WHERE s.state_code IN ('AR','CT','DE','HI','IA','KS','LA','MT','NV','OH','OR','P
 GROUP BY s.state_code,s.state_name
 ORDER BY s.state_name;
 
-DROP TABLE IF EXISTS public.fishbound_17_state_sources;
-
+-- Keep this small staging table so the audit can be rerun independently.
 COMMIT;
