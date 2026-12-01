@@ -7,16 +7,18 @@
 
 BEGIN;
 
-CREATE TEMP TABLE fishbound_17_state_sources (
+CREATE TABLE IF NOT EXISTS public.fishbound_17_state_sources (
   state_code text PRIMARY KEY,
   source_title text NOT NULL,
   source_url text NOT NULL,
   regulation_year integer NOT NULL,
   source_status text NOT NULL,
   notes text
-) ON COMMIT DROP;
+);
 
-INSERT INTO fishbound_17_state_sources
+TRUNCATE TABLE public.fishbound_17_state_sources;
+
+INSERT INTO public.fishbound_17_state_sources
 (state_code, source_title, source_url, regulation_year, source_status, notes)
 VALUES
 ('AR','2026-27 General Fishing Regulations and Fishing Guidebook','https://www.agfc.com/regulations/general-fishing-regulations/',2026,'verified','Official AGFC 2026-27 guidebook page; check emergency trout notices and water-specific exceptions.'),
@@ -51,7 +53,7 @@ SELECT
   'official',
   s.source_status,
   s.notes
-FROM fishbound_17_state_sources s
+FROM public.fishbound_17_state_sources s
 JOIN public.regulation_states rs ON rs.state_code = s.state_code
 WHERE NOT EXISTS (
   SELECT 1
@@ -277,12 +279,14 @@ FROM public.regulation_states s
 LEFT JOIN public.regulation_sources rs
   ON rs.state_code=s.state_code
  AND rs.regulation_year IN (2025,2026)
- AND rs.source_url IN (SELECT source_url FROM fishbound_17_state_sources)
+ AND rs.source_url IN (SELECT source_url FROM public.fishbound_17_state_sources)
 LEFT JOIN public.regulation_rules rr
   ON rr.state_code=s.state_code
  AND rr.source_id=rs.id
 WHERE s.state_code IN ('AR','CT','DE','HI','IA','KS','LA','MT','NV','OH','OR','PA','RI','SC','VT','VA','WA')
 GROUP BY s.state_code,s.state_name
 ORDER BY s.state_name;
+
+DROP TABLE IF EXISTS public.fishbound_17_state_sources;
 
 COMMIT;
