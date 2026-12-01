@@ -43,5 +43,5 @@ where not exists (
 
 select
   (select count(*) from public.regulation_states) as states_in_directory,
-  (select count(*) from public.regulation_sources where regulation_year = 2026) as 2026_sources_registered,
+  (select count(*) from public.regulation_sources where regulation_year = 2026) as "2026_sources_registered",
   (select count(*) from public.regulation_rules where verification_status = 'verified') as verified_rule_records;
