@@ -1498,6 +1498,9 @@ declare
   v_fresh_source uuid;
   v_salt_source uuid;
 begin
+  if exists (select 1 from public.regulation_rules where state_code = 'AL') then
+    raise notice 'Alabama rules already exist; skipping to avoid duplicate source and rule rows.';
+  else
   insert into public.regulation_sources (
     state_code, agency_name, source_title, source_url, regulation_year,
     checked_at, source_type, verification_status, notes
@@ -1734,6 +1737,7 @@ begin
       and rr.waterbody_key='alabama-state-saltwater-waters'
   );
 
+  end if;
 end $$;
 
 
