@@ -99,7 +99,7 @@ rules(species_name, species_key, season_text, details, notes) AS (
    jsonb_build_object('regular_season_daily_limit',5,'regular_season_minimum_length','7 inches',
      'extended_stocked_waters_daily_limit',3,'extended_stocked_waters_minimum_length','7 inches',
      'extended_non_stocked_waters','Catch and immediate release only; no harvest'),
-   'Daily limit is combined across trout species. The extended-season rule differs between stocked and non-stocked waters.'),
+   'Daily limit is combined across trout species. The extended-season rule differs between stocked and non-stocked waters.')
 )
 INSERT INTO public.regulation_rules
 (state_code, species_name, species_key, waterbody_name, waterbody_key,
