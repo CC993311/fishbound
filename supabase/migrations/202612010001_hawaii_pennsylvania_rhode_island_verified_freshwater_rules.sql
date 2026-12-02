@@ -100,13 +100,6 @@ rules(species_name, species_key, season_text, details, notes) AS (
      'extended_stocked_waters_daily_limit',3,'extended_stocked_waters_minimum_length','7 inches',
      'extended_non_stocked_waters','Catch and immediate release only; no harvest'),
    'Daily limit is combined across trout species. The extended-season rule differs between stocked and non-stocked waters.'),
-  ('Black Bass (Largemouth, Smallmouth, Spotted)','black-bass',
-   'Open year-round. No harvest April 11-June 12, 2026. Harvest periods: January 1-April 10 and October 1-December 31; June 13-September 30.',
-   jsonb_build_object('jan1_apr10_daily_limit',4,'jan1_apr10_minimum_length','15 inches',
-     'jun13_sep30_daily_limit',6,'jun13_sep30_minimum_length','12 inches',
-     'oct1_dec31_daily_limit',4,'oct1_dec31_minimum_length','15 inches',
-     'no_harvest_period','April 11-June 12, 2026; immediately release all bass'),
-   'Limits are combined across largemouth, smallmouth and spotted bass. No harvest during the stated spring period.')
 )
 INSERT INTO public.regulation_rules
 (state_code, species_name, species_key, waterbody_name, waterbody_key,
