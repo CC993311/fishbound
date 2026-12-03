@@ -30,7 +30,7 @@ WITH rules(species_name,species_key,waterbody_name,waterbody_key,daily,possessio
  ('Cutthroat Trout - Lakes and Reservoirs','cutthroat-trout','Western District Lakes and Reservoirs','western-district-lakes','3','3',NULL,NULL,NULL,'Western District standard limit; check listed-water exceptions.'),
  ('Cutthroat Trout - Rivers and Streams','cutthroat-trout','Western District Rivers and Streams','western-district-rivers','3','3',NULL,'None over 12 inches',NULL,'Western District standard limit; check listed-water exceptions.'),
  ('Lake Trout','lake-trout','Western District','western-district','20','40',NULL,NULL,NULL,'Western District standard limit; check listed-water exceptions.'),
- ('Largemouth Bass','largemouth-bass','Western District','western-district','5','5','Only 1 greater than 12 inches',NULL,NULL,'From the third Saturday in May through June 30: 1 daily and in possession, must be over 22 inches. Western District exceptions override.'),
+ ('Largemouth Bass','largemouth-bass','Western District','western-district','5','5',NULL,'Only 1 greater than 12 inches may be retained',NULL,'From the third Saturday in May through June 30: 1 daily and in possession, must be over 22 inches. Western District exceptions override.'),
  ('Smallmouth Bass','smallmouth-bass','Western District','western-district','15','15',NULL,NULL,NULL,'Western District standard limit; check listed-water exceptions.'),
  ('Burbot (Ling)','burbot','Western District','western-district','2','2',NULL,NULL,NULL,'Western District standard limit; check listed-water exceptions.'),
  ('Crappie','crappie','Western District','western-district','No limit','No limit',NULL,NULL,NULL,'No numeric limit under Western District standard regulations; check listed-water exceptions.'),
